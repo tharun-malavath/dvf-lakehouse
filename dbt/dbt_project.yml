@@ -1,0 +1,22 @@
+name: dvf_lakehouse
+version: "1.0.0"
+config-version: 2
+profile: dvf_lakehouse
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+vars:
+  address_salt: "{{ env_var('DVF_ADDRESS_SALT', 'change-me-in-production') }}"
+  min_group_size: 5            # gold aggregates hide groups smaller than this (re-identification risk)
+models:
+  dvf_lakehouse:
+    staging:
+      +schema: staging
+      +materialized: view
+    silver:
+      +schema: silver
+    gold:
+      +schema: gold
+      +materialized: table
+flags:
+  send_anonymous_usage_stats: false

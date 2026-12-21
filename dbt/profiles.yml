@@ -1,0 +1,7 @@
+dvf_lakehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DVF_DB_PATH', '../data/lakehouse.duckdb') }}"
+      threads: 2

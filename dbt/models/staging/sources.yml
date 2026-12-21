@@ -1,0 +1,7 @@
+version: 2
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: dvf_raw
+        description: Raw geo-DVF rows, all text, append-only, with ingestion metadata (_source_file, _file_hash, _run_id, _ingested_at).

@@ -1,0 +1,11 @@
+version: 2
+models:
+  - name: gold_market_monthly
+    columns:
+      - name: n_sales
+        data_tests:
+          - between: {arguments: {min_value: "{{ var('min_group_size') }}", max_value: 1000000}}
+      - name: code_commune
+        data_tests: [not_null]
+  - name: gold_department_yearly
+  - name: gold_quality_by_file

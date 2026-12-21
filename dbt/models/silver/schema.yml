@@ -1,0 +1,49 @@
+version: 2
+models:
+  - name: dvf_mutations
+    description: One row per sale (latest delivered version) with a quality verdict.
+    config:
+      contract: {enforced: true}
+    columns:
+      - {name: id_mutation, data_type: varchar, constraints: [{type: not_null}], data_tests: [unique, not_null]}
+      - {name: date_mutation, data_type: date}
+      - {name: nature_mutation, data_type: varchar}
+      - {name: price_eur, data_type: double}
+      - name: code_commune
+        data_type: varchar
+        data_tests:
+          - not_null
+      - {name: nom_commune, data_type: varchar}
+      - {name: code_departement, data_type: varchar}
+      - {name: n_dwellings, data_type: bigint}
+      - {name: property_type, data_type: varchar}
+      - {name: surface_m2, data_type: double}
+      - {name: rooms, data_type: integer}
+      - {name: n_outbuildings, data_type: bigint}
+      - {name: n_commercial, data_type: bigint}
+      - {name: n_rows, data_type: bigint}
+      - {name: is_new_build, data_type: boolean}
+      - {name: lon_approx, data_type: double}
+      - {name: lat_approx, data_type: double}
+      - {name: address_key, data_type: varchar}
+      - {name: source_file, data_type: varchar}
+      - {name: _ingested_at, data_type: timestamp}
+      - {name: price_per_m2, data_type: double}
+      - name: rejection_reason
+        data_type: varchar
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [not_a_sale, invalid_date, no_dwelling, multiple_dwellings, mixed_with_commercial, missing_price, invalid_surface, price_per_m2_out_of_range]
+  - name: dvf_sales
+    description: Clean residential sales, one dwelling per sale.
+    columns:
+      - name: property_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Appartement, Maison]
+      - name: price_per_m2
+        data_tests:
+          - not_null
+          - between: {arguments: {min_value: 500, max_value: 30000}}

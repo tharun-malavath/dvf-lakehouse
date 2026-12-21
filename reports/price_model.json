@@ -1,0 +1,35 @@
+{
+  "train_years": [
+    2023,
+    2024
+  ],
+  "test_year": 2025,
+  "train_sales": 1497934,
+  "test_sales": 798133,
+  "model": {
+    "median_ape_pct": 17.829641538540624,
+    "mean_ape_pct": 27.209487021379093,
+    "mae_eur_m2": 727.1636985870246,
+    "within_10pct": 0.2974404015370872
+  },
+  "baseline_commune_median": {
+    "median_ape_pct": 19.661904206191778,
+    "mean_ape_pct": 30.881241505338895,
+    "mae_eur_m2": 799.1105775905557,
+    "within_10pct": 0.2749015514958033
+  },
+  "feature_gain_share": {
+    "commune_median_m2": 0.847,
+    "dep_median_m2": 0.072,
+    "surface_m2": 0.022,
+    "lat_approx": 0.014,
+    "lon_approx": 0.012,
+    "commune_sales": 0.011,
+    "is_new_build": 0.008,
+    "rooms": 0.005,
+    "n_outbuildings": 0.004,
+    "is_house": 0.003,
+    "month": 0.001
+  },
+  "note": "Trained only on earlier years and evaluated on the latest year, so the model must also cope with market movement."
+}

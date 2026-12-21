@@ -1,0 +1,50 @@
+{
+  "run_id": "7e892df997b7",
+  "ingest": {
+    "run_id": "7e892df997b7",
+    "loaded": 1,
+    "skipped_unchanged": 23,
+    "rejected": 0,
+    "rows": 822
+  },
+  "dbt": {
+    "success": true,
+    "models_ok": 7,
+    "tests_passed": 11,
+    "tests_failed": [],
+    "lineage_edges": [
+      [
+        "dvf_mutations",
+        "dvf_quarantine"
+      ],
+      [
+        "dvf_mutations",
+        "dvf_sales"
+      ],
+      [
+        "dvf_mutations",
+        "gold_quality_by_file"
+      ],
+      [
+        "dvf_raw",
+        "stg_dvf__rows"
+      ],
+      [
+        "dvf_sales",
+        "gold_department_yearly"
+      ],
+      [
+        "dvf_sales",
+        "gold_market_monthly"
+      ],
+      [
+        "stg_dvf__rows",
+        "dvf_mutations"
+      ]
+    ]
+  },
+  "silver_sales": 12080,
+  "quarantine": 2320,
+  "bronze_rows": 22971,
+  "seconds": 0.96
+}
